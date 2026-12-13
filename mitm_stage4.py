@@ -27,6 +27,10 @@ def main() -> None:
         srv_x_pub = recv_frame(srv_conn)
         key_server = derive_session_key(mitm_to_srv_priv, srv_x_pub)
 
+        # Forward server's Ed25519 signature frame to client (for 4c test)
+        srv_sig = recv_frame(srv_conn)
+        send_frame(client_conn, srv_sig)
+
         while True:
             try:
                 enc_from_client = recv_frame(client_conn)
