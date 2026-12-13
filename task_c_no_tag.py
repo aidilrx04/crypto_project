@@ -10,7 +10,7 @@ SALT = b"fixed-salt-for-c"
 def main() -> None:
     key = derive_key(DEFAULT_PASSPHRASE, SALT)
     msg = b"Pay RM100 to Ali"
-    idx = msg.index(b"1")  # index 6
+    idx = msg.index(b"1")  # index 6?
 
     # 1. AES-CTR (no tag)
     ctr_nonce = os.urandom(16)
